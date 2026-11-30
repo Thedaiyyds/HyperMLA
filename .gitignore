@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Build artifacts
+build/
+dist/
+*.so
+*.o
+
+# GPU profiling
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
