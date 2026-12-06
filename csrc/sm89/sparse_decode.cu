@@ -3,7 +3,7 @@
 #include <cuda_fp8.h>
 #include <math_constants.h>
 #include <cstdint>
-
+#include "../sparse_decode.h"
 namespace hypermla {
 
 // ==================== Kernel Configuration ====================
