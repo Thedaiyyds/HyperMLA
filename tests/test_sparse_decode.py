@@ -76,3 +76,154 @@ def test_fp8_sparse_decode(
         hypermla_kernel,
         device="cuda:0",
     )
+
+@pytest.mark.skipif(
+    not torch.cuda.is_available(),
+    reason="CUDA unavailable",
+)
+def test_non_contiguous_kv_cache():
+
+    def kernel(p, t):
+        import hypermla
+
+        kv = t.kv_scope.get_kvcache_for_flash_mla()
+        kv = kv.view(torch.uint8)
+
+        n, page_size, _, entry_size = kv.shape
+
+        storage = torch.empty(
+            (2 * n + 1, 2 * page_size + 1, 1, entry_size + 16),
+            dtype=torch.uint8,
+            device=kv.device,
+        )
+
+        padded_kv = storage[1::2, 1::2, :, :entry_size]
+        padded_kv.copy_(kv)
+
+        assert padded_kv.shape == kv.shape
+        assert not padded_kv.is_contiguous()
+        assert padded_kv.stride(3) == 1
+        assert padded_kv.storage_offset() > 0
+
+        return hypermla.sparse_decode(
+            t.q,
+            padded_kv,
+            t.kv_scope.indices_in_kvcache,
+            t.sm_scale,
+        )
+
+    p = lib.RawTestParamForDecode(
+        b=2,
+        h_q=64,
+        s_q=3,
+        h_kv=1,
+        s_kv=128,
+        is_varlen=False,
+        topk=33,
+        block_size=5,
+        enable_attn_sink=False,
+        seed=0,
+    ).to_test_param()
+
+    assert sparse_decode.check_sparse_decode(
+        p, kernel, device="cuda:0"
+    )
+
+@pytest.mark.skipif(
+    not torch.cuda.is_available(),
+    reason="CUDA unavailable",
+)
+def test_non_default_stream():
+
+    def kernel(p, t):
+        import hypermla
+
+        stream = torch.cuda.Stream()
+        stream.wait_stream(torch.cuda.current_stream())
+
+        with torch.cuda.stream(stream):
+            q = t.q.clone()
+
+            out, lse = hypermla.sparse_decode(
+                q,
+                t.kv_scope.get_kvcache_for_flash_mla(),
+                t.kv_scope.indices_in_kvcache,
+                t.sm_scale,
+            )
+
+            out = out.clone()
+            lse = lse.clone()
+
+        stream.synchronize()
+
+        return out, lse
+
+    p = lib.RawTestParamForDecode(
+        b=2,
+        h_q=64,
+        s_q=3,
+        h_kv=1,
+        s_kv=512,
+        is_varlen=False,
+        topk=128,
+        enable_attn_sink=False,
+        seed=0,
+    ).to_test_param()
+
+    assert sparse_decode.check_sparse_decode(
+        p, kernel, device="cuda:0"
+    )
+
+@pytest.mark.skipif(
+    not torch.cuda.is_available(),
+    reason="CUDA unavailable",
+)
+@pytest.mark.parametrize(
+    "invalid_case",
+    ["q_dtype", "indices_dtype", "kv_stride", "scale"],
+)
+def test_invalid_input(invalid_case):
+    import hypermla
+
+    q = torch.zeros(
+        (1, 1, 64, 512),
+        dtype=torch.bfloat16,
+        device="cuda",
+    )
+
+    kv = torch.zeros(
+        (1, 1, 1, 528),
+        dtype=torch.uint8,
+        device="cuda",
+    )
+
+    indices = torch.zeros(
+        (1, 1, 1),
+        dtype=torch.int32,
+        device="cuda",
+    )
+
+    scale = 512 ** -0.5
+
+    if invalid_case == "q_dtype":
+        q = q.float()
+        message = "q must be BF16"
+
+    elif invalid_case == "indices_dtype":
+        indices = indices.long()
+        message = "indices must be int_32"
+
+    elif invalid_case == "kv_stride":
+        kv = torch.empty(
+            (1, 1, 1, 1056),
+            dtype=torch.uint8,
+            device="cuda",
+        )[..., ::2]
+        message = "kv_cache entries must be contiguous"
+
+    else:
+        scale = float("inf")
+        message = "softmax_scale must be finite"
+
+    with pytest.raises(RuntimeError, match=message):
+        hypermla.sparse_decode(q, kv, indices, scale)
