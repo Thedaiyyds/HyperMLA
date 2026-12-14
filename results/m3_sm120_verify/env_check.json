@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-12-14T13:09:14.938467+00:00",
+  "python": "3.12.15",
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "torch_has_accelerator_device_index": true,
+  "torch_has_float8_e8m0fnu": true,
+  "vllm_installed": false,
+  "cutlass_dsl": "4.8.0",
+  "cuda_bindings": "ok",
+  "nvcc_version": "13.1",
+  "nvcc_supports_m1_e8m0": true,
+  "tools": {
+    "nvidia-smi": "/usr/bin/nvidia-smi",
+    "nvcc": "/usr/local/cuda-13.1/bin/nvcc",
+    "ncu": "/usr/local/cuda-13.1/bin/ncu",
+    "nsys": "/usr/local/cuda-13.1/bin/nsys",
+    "cuobjdump": "/usr/local/cuda-13.1/bin/cuobjdump",
+    "nvdisasm": "/usr/local/cuda-13.1/bin/nvdisasm"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "compute_capability": "12.0",
+    "is_target_sm89": false,
+    "sm_count": 36,
+    "l2_cache_mib": 32.0,
+    "smem_per_block_optin_bytes": 101376,
+    "smem_per_sm_bytes": 102400,
+    "total_memory_gib": 15.47
+  },
+  "native_cuda_ext": {
+    "path": "/home/thedai/HyperMLA/hypermla/_C.cpython-312-x86_64-linux-gnu.so",
+    "elfs": [
+      "ELF file    1: sparse_decode.sm_120.cubin"
+    ]
+  },
+  "ncu_permission": "DENIED (ERR_NVGPUCTRPERM - need sudo or NVreg_RestrictProfilingToAdminUsers=0)"
+}

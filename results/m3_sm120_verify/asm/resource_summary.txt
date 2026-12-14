@@ -1,0 +1,35 @@
+=== fp8_only_h8 ===
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_hypermlabackendssm80_origsparse_mlaSparseMlaPartial_object_at__ptrbf16gmemalign16_ptrf32gmemalign16_ptrf32gmemalign8_ptrf32gmem_ptri64gmem_ptrf32gmem_ptrbf16gmemalig_0:
+  REG:126 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1068 TEXTURE:0 SURFACE:0 SAMPLER:0
+=== fp8_only_h16 ===
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_hypermlabackendssm80_origsparse_mlaSparseMlaPartial_object_at__ptrbf16gmemalign16_ptrf32gmemalign16_ptrf32gmemalign8_ptrf32gmem_ptri64gmem_ptrf32gmem_ptrbf16gmemalig_0:
+  REG:152 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1068 TEXTURE:0 SURFACE:0 SAMPLER:0
+=== fp8_fp4_h8 ===
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_hypermlabackendssm80_origsparse_mlaSparseMlaPartial_object_at__ptrbf16gmemalign16_ptrf32gmemalign16_ptrf32gmemalign8_ptrf32gmem_ptri64gmem_ptrf32gmem_ptrbf16gmemalig_0:
+  REG:128 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1068 TEXTURE:0 SURFACE:0 SAMPLER:0
+=== fp8_fp4_h16 ===
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_hypermlabackendssm80_origsparse_mlaSparseMlaPartial_object_at__ptrbf16gmemalign16_ptrf32gmemalign16_ptrf32gmemalign8_ptrf32gmem_ptri64gmem_ptrf32gmem_ptrbf16gmemalig_0:
+  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1068 TEXTURE:0 SURFACE:0 SAMPLER:0
+=== merge ===
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_hypermlabackendssm80_origsparse_mlaSparseMlaMerge_object_at__ptrf32gmemalign16_ptrf32gmemalign8_ptrf32gmem_ptri64gmem_ptrf32gmem_ptrbf16gmemalign8_____0:
+  REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:960 TEXTURE:0 SURFACE:0 SAMPLER:0

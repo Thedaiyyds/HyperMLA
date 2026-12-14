@@ -11,10 +11,13 @@ dist/
 *.so
 *.o
 
-# GPU profiling
+# GPU profiling & disassembly artifacts
 *.ncu-rep
 *.nsys-rep
 *.sqlite
+*.cubin
+*.ptx
+*.sass
 
 # IDE
 .vscode/
